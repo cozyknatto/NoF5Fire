@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "nof5fire",
+  "version": "${version}",
+  "name": "NoF5Fire",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/nof5fire/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "app.kotzi.nof5fire.client.Nof5fireDataGenerator"
+    ],
+    "client": [
+      "app.kotzi.nof5fire.client.Nof5fireClient"
+    ],
+    "main": [
+      "app.kotzi.nof5fire.Nof5fire"
+    ]
+  },
+  "mixins": [
+    "nof5fire.mixins.json",
+    {
+      "config": "nof5fire.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-language-kotlin": ">=${kotlin_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
