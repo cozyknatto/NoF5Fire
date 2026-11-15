@@ -2,8 +2,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm") version "2.3.20"
-    id("fabric-loom") version "1.15-SNAPSHOT"
+    kotlin("jvm") version "2.4.21"
+    id("net.fabricmc.fabric-loom") version "1.19.4"
     id("maven-publish")
 }
 
@@ -32,14 +32,6 @@ loom {
             sourceSet("client")
         }
     }
-
-    runs {
-        all {
-            // Identity mappings remap class tweakers to "named" namespace, but Fabric Loader
-            // defaults to "official" runtime namespace. Force it to "named" so they match.
-            property("fabric.runtimeMappingNamespace", "named")
-        }
-    }
 }
 
 fabricApi {
@@ -59,11 +51,10 @@ repositories {
 dependencies {
     // To change the versions see the gradle.properties file
     minecraft("com.mojang:minecraft:${project.property("minecraft_version")}")
-    mappings(files("mappings/identity-mappings.jar"))
-    modImplementation("net.fabricmc:fabric-loader:${project.property("loader_version")}")
-    modImplementation("net.fabricmc:fabric-language-kotlin:${project.property("kotlin_loader_version")}")
+    implementation("net.fabricmc:fabric-loader:${project.property("loader_version")}")
+    implementation("net.fabricmc:fabric-language-kotlin:${project.property("kotlin_loader_version")}")
 
-    modImplementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
 }
 
 tasks.processResources {
@@ -99,9 +90,6 @@ tasks.withType<JavaCompile>().configureEach {
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions.jvmTarget.set(JvmTarget.fromTarget(targetJavaVersion.toString()))
 }
-
-// Identity mappings don't have an "intermediary" namespace, so sources remapping fails.
-tasks.named("remapSourcesJar") { enabled = false }
 
 tasks.jar {
     from("LICENSE") {
